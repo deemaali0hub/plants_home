@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8"> 
+    <title>موطن النباتات - من نحن?</title>
+    <style>
+        /* الشرح: وسم <style> يُستخدم لكتابة التنسيقات الداخلية (Internal CSS) لتصميم الصفحة في نفس الملف (العرض 6) */
+        
+        body {
+            font-family: 'Segoe UI', sans-serif; /* الشرح: خاصية لتحديد وتغيير نوع خط النصوص (العرض 6) */
+            background-color: white; /* الشرح: خاصية لتحديد لون خلفية الصفحة (العرض 6) */
+            text-align: center; /* الشرح: خاصية تقوم بمحاذاة وتوسيط النصوص والصناديق في منتصف الصفحة (العرض 4) */
+            color: #2d3e2d; /* الشرح: خاصية لتحديد لون خط النصوص (العرض 6) */
+            margin: 0; /* الشرح: تصفير الهوامش الخارجية لمنع وجود فراغات بيضاء في أطراف الشاشة حسب (نموذج الصندوق Box Model في العرض 6) */
+        }
+        
+        header {
+            background-color: #2e7d32; /* الشرح: تلوين خلفية رأس الصفحة باللون الأخضر (العرض 6) */
+            color: white; /* الشرح: جعل لون النص داخل الهيدر أبيض (العرض 6) */
+            padding: 10px; /* الشرح: مسافة داخلية لحماية النص من الالتصاق بإطار الصندوق (نموذج الصندوق في العرض 6) */
+        }
+        
+        nav {
+            background-color: #1b5e20; /* الشرح: تلوين خلفية شريط التنقل بأخضر غامق لتمييزه */
+            padding: 10px;
+        }
+        
+        nav a {
+            color: white; /* الشرح: تلوين نصوص الروابط باللون الأبيض */
+            margin-right: 15px; /* الشرح: ترك مسافة خارجية من جهة اليمين بين الروابط لمنع تلاصقها (العرض 6) */
+            margin-left: 15px; /* الشرح: ترك مسافة خارجية من جهة اليسار بين الروابط (العرض 6) */
+            font-size: 18px; /* الشرح: خاصية لتحديد وتكبير حجم الخط (العرض 6) */
+        }
+
+        .center-text {
+            text-align: center; /* الشرح: كلاس (Class Selector) مخصص لتوسيط الفقرات نصياً (العرض 6) */
+        }
+
+        .product-card {
+            background-color: white; 
+            border: 2px solid #81c784; /* الشرح: خاصية الإطار؛ ترسم خطاً مستقيماً (solid) بسمك 2 بكسل ولون أخضر فاتح حول كرت المنتج (العرض 6) */
+            text-align: center; 
+            padding: 15px; /* الشرح: مسافة داخلية لكي لا تلتصق محتويات المنتج بالإطار (العرض 6) */
+            margin: 20px auto; /* الشرح: ترك مسافة خارجية 20 بكسل من الأعلى والأسفل، وكلمة auto تقوم بتوسيط الصندوق تلقائياً في الشاشة (العرض 6) */
+            width: 200px; /* الشرح: تحديد عرض ثابت ومحدد لصندوق المنتج (العرض 6) */
+        }
+
+        main {
+            padding: 20px; /* الشرح: مسافة داخلية للمحتوى الرئيسي لضمان ابتعاده عن الحواف */
+        }
+
+        footer {
+            background-color: #2e7d32; /* الشرح: تلوين خلفية تذييل الصفحة بالأخضر */
+            color: white;
+            padding: 15px;
+            margin-top: 30px; /* الشرح: مسافة خارجية علوية لكي يبتعد الفوتر عن المحتوى الذي فوقه (العرض 6) */
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>موطن النباتات</h1>
+        <img src="logo.jpg" alt="logo" width="200"> 
+    </header>
+
+    <nav>
+        <a href="index.html">من نحن؟</a>
+        <a href="services.html">الخدمات والأسعار</a>
+        <a href="register.html">التسجيل</a>
+    </nav>
+
+    <main>
+        <h2>مرحباً بكم في متجرنا المتخصص بأجمل النباتات المنزلية</h2>
+        
+        <p class="center-text">نحن نؤمن أن كل زاوية في منزلك تستحق أن تنبض بالحياة، لذا نوفر لكم مجموعة مختارة من النباتات النادرة والسهلة العناية.</p>
+        <div class="product-card">
+            <img src="plant1.jpg" alt="نبتة الصبار" width="100">
+            <p>نبتة الصبار الصحراوي</p>
+            <p>السعر: 45 ريال</p>
+        </div>
+        
+        <div class="product-card">
+            <img src="plant2.jpg" alt="نبتة الجلاديوس" width="100">
+            <p>نبتة الجلاديوس الملونة</p>
+            <p>السعر: 60 ريال</p>
+        </div>
+        
+        <div class="product-card">
+            <img src="plant3.jpg" alt="شجرة الزيتون الصغيرة" width="100">
+            <p>شجرة زيتون داخلية</p>
+            <p>السعر: 120 ريال</p>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <h3>تعرف على كيفية العناية بنباتاتك</h3>
+            <video width="320" height="240" controls>
+                <source src="plants_care.mp4" type="video/mp4">
+                متصفحك لا يدعم تشغيل الفيديو.
+            </video>
+        </div>
+        
+        <div style="margin-top: 30px;">
+            <iframe id="map-frame" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3600.000000000000!2d43.975!3d26.35!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjbCsDIxJzAwLjAiTiA0M8KwNTgnMzAuMCJF!5e0!3m2!1sar!2ssa!4v1620000000000" width="300" height="200"></iframe>
+            </div>
+    </main>
+
+    <footer>
+        <p>تواصل معنا: info@plantshome.com | واتساب: 0500000000</p>
+    </footer>
+
+</body>
+</html>

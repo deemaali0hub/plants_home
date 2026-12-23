@@ -1,0 +1,142 @@
+ <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>موطن النباتات - التسجيل</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f4f9f4;
+            color: #2d3e2d;
+            margin: 0;
+            text-align: center;
+        }
+        header, footer {
+            background-color: #2e7d32;
+            color: white;
+            padding: 20px;
+        }
+        nav {
+            background-color: #1b5e20;
+            padding: 10px;
+        }
+        nav a {
+            color: white;
+            margin-right: 15px;
+            margin-left: 15px;
+            font-size: 18px;
+        }
+        
+        .form-card {
+            background-color: white;
+            border: 2px solid #81c784;
+            padding: 30px;
+            margin: 40px auto; 
+            width: 350px;
+            text-align: right; 
+        }
+        
+        input[type="text"], input[type="tel"], input[type="email"], input[type="date"], input[type="password"] {
+            /* الشرح: محددات متقدمة تستهدف حقول الإدخال بناءً على نوعها لتنسيق شكلها معاً (العرض 6) */
+            width: 93%; /* الشرح: جعل الحقل يمتد ليأخذ معظم عرض الصندوق الأبيض */
+            margin-top: 10px; /* الشرح: ترك مسافة بين الحقول من الأعلى والأسفل لمنع تكدسها */
+            margin-bottom: 10px;
+            padding: 8px; /* الشرح: مسافة داخلية تعطي سمكاً مريحاً للكتابة داخل الحقل */
+            border: 1px solid #ccc; /* الشرح: وضع حدود رمادية خفيفة ومستقيمة تماماً متوافقة مع العرض الدراسي */
+        }
+        
+        #submit-btn {
+            /* الشرح: محدد المعرف الفريد (ID Selector) يبدأ بعلامة # لتنسيق زر الإرسال بمفرده وبشكل مميز (العرض 6) */
+            background-color: #2e7d32;
+            color: white;
+            border: none; /* الشرح: إزالة الحدود الافتراضية للزر */
+            padding: 10px 20px;
+            width: 100%;
+            font-size: 16px;
+        }
+        
+        #checkP {
+            margin: 0;
+            font-size: 13px; /* الشرح: تصغير حجم خط رسالة التحقق لتظهر بشكل فرعي تحت حقل كلمة المرور */
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>موطن النباتات</h1>
+    </header>
+
+    <nav>
+        <a href="index.html">من نحن؟</a>
+        <a href="services.html">الخدمات والأسعار</a> 
+        <a href="register.html">التسجيل</a>
+    </nav>
+
+    <main>
+        <div id="registration-section" class="form-card">
+            <h2>نموذج تسجيل جديد</h2>
+            
+            <form action="#" method="post">
+                <label>اسم المستخدم:</label><br>
+
+                <input type="text" name="username" placeholder="أدخل اسم المستخدم بالكامل" required><br>
+
+                <label>رقم الجوال:</label><br>
+
+                <input type="tel" name="phone" placeholder="مثال: 05xxxxxxxx" required><br>
+
+                <label>البريد الإلكتروني:</label><br>
+
+                <input type="email" name="email" placeholder="example@mail.com" required><br>
+
+                <label>تاريخ الميلاد:</label><br>
+
+                <input type="date" id="birth"><br>
+
+                <label>كلمة المرور:</label><br>
+
+                <input type="password" id="pass" placeholder="••••••••" onchange="checkPass()"><br>
+                <p id="checkP"></p>
+                
+                <input type="checkbox" id="terms" required>
+
+                <label for="terms">أوافق على الشروط والأحكام</label><br><br>
+
+
+                <input type="submit" id="submit-btn" value="إرسال البيانات">
+                </form>
+        </div>
+    </main>
+
+    <footer>
+        <p>موطن النباتات © 2026 | تواصل معنا: info@plantshome.com</p>
+    </footer>
+
+    <script>
+      /* الشرح: وسم <script> يمثل المنطقة المخصصة لكتابة أكواد لغة البرمجة JavaScript لعمل عمليات تفاعلية وتحقق من طرف العميل Client-side (العرض 7 و 8) */
+      
+      function checkPass() {
+        // الشرح: دالة برمجية (Function) يتم تنفيذها للتحقق من قوة وأمان كلمة المرور (العرض 7)
+        
+        let pass = document.getElementById("pass").value;
+        // الشرح: استخدام الكلمة المحجوزة let لتعريف متغير محلي لحفظ قيمة النص المكتوب داخل حقل كلمة المرور بواسطة معرفه الخاص (ID) كائن الـ document (العرض 7)
+        
+        let reg = /^(?=.*[A-Z])(?=.*[a-z])(?=.*\d).{8,}$/;
+        // الشرح: بناء التعبير النمطي (Regex)؛ وهو نمط يشترط وجود حرف كبير وحرف صغير ورقم وألا يقل طول النص عن 8 خانات لحماية الحساب (التعبيرات النمطية في العرض 8)
+
+        if (reg.test(pass) == true) {
+             // الشرح: جملة شرطية (if)؛ إذا نجح الاختبار (test) وتطابقت كلمة المرور مع الشروط البرمجية بالكامل:
+             document.getElementById("checkP").style.color = "green"; // الشرح: استخدام خاصية style لتعديل لون خط رسالة التحقق ديناميكياً إلى الأخضر (العرض 7)
+             document.getElementById("checkP").innerHTML = "كلمة المرور صحيحة"; // الشرح: استخدام خاصية innerHTML لتغيير النص داخل عنصر الفقرة المخصصة (العرض 7 و 8)
+        } 
+        else {
+             // الشرح: في حال فشل التطابق وخالفت كلمة المرور الشروط والأقسام المحددة:
+             document.getElementById("checkP").style.color = "red"; // الشرح: تحويل لون خط الرسالة للأحمر للتنبيه والتحذير (العرض 7)
+             document.getElementById("checkP").innerHTML = "ادخلي كلمة مرور من ٨ أحرف تحتوي على حرف كبير وصغير ورقم"; // الشرح: طباعة رسالة التحذير الإرشادية (العرض 7 و 8)
+        }
+    }
+    </script>
+
+</body>
+</html>
